@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block heading %}{{title}}{% endblock %}{% block content %}
+<section class="panel"><h3>Add {{title[:-1] if title.endswith('s') else title}}</h3><form method="post" class="form">
+{% if kind=="reports" %}<input name="title" placeholder="Report title" required><input name="category" placeholder="Category" required><textarea name="notes" placeholder="Notes"></textarea>
+{% elif kind=="personnel" %}<input name="name" placeholder="Full name" required><input name="role" placeholder="Role / department" required><select name="status"><option>Active</option><option>Inactive</option></select>
+{% else %}<input name="name" placeholder="Asset name" required><input name="category" placeholder="Category" required><select name="status"><option>Available</option><option>In Use</option><option>Maintenance</option></select>{% endif %}
+<button>Save record</button></form></section>
+<section class="panel"><h3>Saved {{title}}</h3>{% if rows %}<table><tr>{% for key in rows[0].keys() %}<th>{{key|replace('_',' ')|title}}</th>{% endfor %}<th>Action</th></tr>{% for row in rows %}<tr>{% for key in row.keys() %}<td>{{row[key]}}</td>{% endfor %}<td><form method="post" action="{{url_for('delete',kind=kind,item_id=row['id'])}}"><button class="danger">Delete</button></form></td></tr>{% endfor %}</table>{% else %}<p class="muted">No records yet.</p>{% endif %}</section>{% endblock %}

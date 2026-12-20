@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<section class="welcome"><div><small>WELCOME BACK</small><h2>Command overview</h2><p>Manage records and review activity from one dashboard.</p></div><span class="orb">WS</span></section>
+<div class="metrics"><article><small>PERSONNEL RECORDS</small><strong>{{counts.personnel}}</strong><span>Registered entries</span></article><article><small>REPORTS LOGGED</small><strong>{{counts.reports}}</strong><span>Saved reports</span></article><article><small>ASSET RECORDS</small><strong>{{counts.assets}}</strong><span>Tracked items</span></article></div>
+<section class="panel"><h3>Recent reports</h3>{% if recent %}<table><tr><th>Title</th><th>Category</th><th>Created</th></tr>{% for r in recent %}<tr><td>{{r.title}}</td><td>{{r.category}}</td><td>{{r.created}}</td></tr>{% endfor %}</table>{% else %}<p class="muted">No reports yet. Add your first report from the Reports section.</p>{% endif %}</section>
+{% endblock %}
